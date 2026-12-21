@@ -23,7 +23,7 @@ module.exports = {
         
       },
       fontFamily: {
-        sans: ['Switzer', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Helvetica', 'Arial', 'sans-serif'],
+        sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Helvetica', 'Arial', 'sans-serif'],
       },
       spacing: {
         '18': '4.5rem',

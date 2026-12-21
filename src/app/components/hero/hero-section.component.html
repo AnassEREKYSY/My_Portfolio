@@ -1,0 +1,58 @@
+<section id="hero" class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+
+      <div class="hero-text">
+        <p class="status enter" style="animation-delay: 0ms">
+          <span class="status-dot" aria-hidden="true"></span>
+          {{ 'hero.availableForProjects' | translate }}
+        </p>
+
+        <p class="hero-name enter" style="animation-delay: 80ms">Anass EREKYSY</p>
+
+        <h1 class="hero-title text-balance enter" style="animation-delay: 160ms">
+          {{ 'hero.title' | translate }}
+        </h1>
+
+        <p class="hero-stack enter" style="animation-delay: 210ms">
+          {{ 'hero.stack' | translate }}
+        </p>
+
+        <p class="hero-sub enter" style="animation-delay: 260ms">
+          {{ 'hero.subtitle' | translate }}
+        </p>
+
+        <p class="hero-positioning enter" style="animation-delay: 340ms">
+          {{ 'hero.positioning' | translate }}
+          <span class="mark">{{ 'hero.positioningHighlight' | translate }}</span>
+          {{ 'hero.positioningSuffix' | translate }}
+        </p>
+
+        <div class="hero-actions enter" style="animation-delay: 420ms">
+          <a href="#projects" class="btn btn-solid">
+            {{ 'hero.viewMyWork' | translate }}
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a href="#contact" class="btn btn-line">{{ 'hero.getInTouch' | translate }}</a>
+        </div>
+      </div>
+
+      <div class="hero-visual enter" style="animation-delay: 250ms">
+        <div class="photo-frame">
+          <img src="assets/Profile.jpg" alt="Anass EREKYSY" width="480" height="600" />
+        </div>
+        <div class="photo-tag">
+          <span class="photo-tag-dot" aria-hidden="true"></span>
+          <span>Paris, France</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats" #statsRow>
+      <div class="stat card enter" *ngFor="let stat of stats; let i = index" [style.animation-delay.ms]="500 + i * 90">
+        <span class="stat-value">{{ values()[i] }}{{ stat.suffix }}</span>
+        <span class="stat-label">{{ stat.key | translate }}</span>
+      </div>
+    </div>
+  </div>
+</section>
