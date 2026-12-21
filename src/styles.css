@@ -3,364 +3,155 @@
 @tailwind utilities;
 
 /*
-  Design tokens.
-  White and ink, one burnt-orange accent. No gradients, no glow, no blur.
+  Registre: a printed release ledger.
+  Paper, ink, one stamp red used only for things that are live.
+  Gambetta for display, Switzer for text. No gradients, no glow.
 */
+
+@font-face { font-family: 'Gambetta'; font-weight: 400; font-style: normal; font-display: swap; src: url('/assets/fonts/gambetta-400.woff2') format('woff2'); }
+@font-face { font-family: 'Gambetta'; font-weight: 500; font-style: normal; font-display: swap; src: url('/assets/fonts/gambetta-500.woff2') format('woff2'); }
+@font-face { font-family: 'Gambetta'; font-weight: 400; font-style: italic; font-display: swap; src: url('/assets/fonts/gambetta-400-italic.woff2') format('woff2'); }
+@font-face { font-family: 'Switzer'; font-weight: 400; font-style: normal; font-display: swap; src: url('/assets/fonts/switzer-400.woff2') format('woff2'); }
+@font-face { font-family: 'Switzer'; font-weight: 500; font-style: normal; font-display: swap; src: url('/assets/fonts/switzer-500.woff2') format('woff2'); }
+@font-face { font-family: 'Switzer'; font-weight: 600; font-style: normal; font-display: swap; src: url('/assets/fonts/switzer-600.woff2') format('woff2'); }
+
 :root {
-  --bg: #ffffff;
-  --surface: #f5f4f1;
-  --border: #e2e0db;
-  --muted: #eeece8;
-  --border-strong: #c9c6bf;
-  --text-primary: #161512;
-  --text-secondary: #4a4741;
-  --text-muted: #7a766e;
-  --accent: #c2410c;
-  --accent-hover: #9a3412;
-  --accent-light: #f3c9b4;
-  --accent-dark: #7c2d12;
-  --ink: #161512;
-  --on-ink: #ffffff;
-  --radius: 6px;
-  --radius-lg: 16px;
+  --paper: #F3F0E8;
+  --paper-2: #FBF9F4;
+  --ink: #15171C;
+  --ink-2: #3A3C42;
+  --graphite: #62656C;
+  --rule: #D6CFC1;
+  --red: #B8361E;
+  --on-ink: #F3F0E8;
+
+  --display: 'Gambetta', Georgia, 'Times New Roman', serif;
+  --sans: 'Switzer', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+
+  --wrap: 1240px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --fs-display: clamp(44px, 6.2vw, 88px);
+  --fs-h2: clamp(30px, 3.4vw, 46px);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* kept for older Tailwind classes */
+  --bg: var(--paper);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-2);
+  --text-muted: var(--graphite);
+  --border: var(--rule);
+  --accent: var(--red);
 }
 
 html.dark {
-  --bg: #121211;
-  --surface: #171716;
-  --border: #2e2d29;
-  --muted: #24231f;
-  --border-strong: #46443f;
-  --text-primary: #ece9e2;
-  --text-secondary: #b3afa6;
-  --text-muted: #85817a;
-  --accent: #f07a45;
-  --accent-hover: #f39468;
-  --accent-light: #5a2a16;
-  --accent-dark: #f8b796;
-  --ink: #ece9e2;
-  --on-ink: #121211;
+  --paper: #15171C;
+  --paper-2: #1C1F25;
+  --ink: #ECE7DC;
+  --ink-2: #C9C4B9;
+  --graphite: #9A9890;
+  --rule: #34363C;
+  --red: #E0644A;
+  --on-ink: #15171C;
 }
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 72px;
-    background-color: var(--bg);
-    color: var(--text-primary);
-  }
-
-  body {
-    @apply antialiased;
-    background-color: var(--bg);
-    color: var(--text-primary);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
-    font-feature-settings: "tnum" 1;
-  }
-
-  h1, h2, h3, h4 {
-    letter-spacing: -0.015em;
-    line-height: 1.15;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  *:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-
-  ::selection {
-    background-color: var(--accent);
-    color: var(--on-ink);
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 24px;
+  background: var(--paper);
+  color: var(--ink);
 }
 
-@layer components {
-  .wrap {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-  }
-
-  @media (min-width: 768px) {
-    .wrap { padding: 0 40px; }
-  }
-
-  .section {
-    padding: 96px 0;
-  }
-
-  @media (min-width: 1024px) {
-    .section { padding: 128px 0; }
-  }
-
-  .section-alt {
-    background: var(--surface);
-  }
-
-  /* Section header: eyebrow, title, subtitle stacked */
-  .section-head {
-    max-width: 720px;
-    margin-bottom: 56px;
-  }
-
-  @media (min-width: 900px) {
-    .section-head { margin-bottom: 72px; }
-  }
-
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 16px;
-  }
-
-  .eyebrow::before {
-    content: "";
-    width: 24px;
-    height: 1px;
-    background: currentColor;
-  }
-
-  .section-title {
-    font-size: 2.1rem;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    color: var(--text-primary);
-    margin-bottom: 14px;
-  }
-
-  @media (min-width: 900px) {
-    .section-title { font-size: 2.9rem; }
-  }
-
-  .section-sub {
-    font-size: 1.1rem;
-    color: var(--text-secondary);
-  }
-
-  .label {
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-muted);
-  }
-
-  /* Cards */
-  .card {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    transition: border-color 0.3s ease, transform 0.4s cubic-bezier(.2,.7,.2,1), box-shadow 0.4s ease;
-  }
-
-  .section-alt .card {
-    background: var(--bg);
-  }
-
-  .card-hover:hover {
-    border-color: var(--border-strong);
-    transform: translateY(-3px);
-    box-shadow: 0 18px 40px -24px rgba(22, 21, 18, 0.25);
-  }
-
-  html.dark .card-hover:hover {
-    box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
-  }
-
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 11px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-    background: var(--bg);
-    white-space: nowrap;
-  }
-
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 13px 24px;
-    border-radius: 999px;
-    font-weight: 600;
-    font-size: 0.95rem;
-    border: 1px solid var(--ink);
-    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-  }
-
-  .btn:active {
-    transform: scale(0.98);
-  }
-
-  .btn-solid {
-    background: var(--ink);
-    color: var(--on-ink);
-  }
-
-  .btn-solid:hover {
-    background: var(--accent);
-    border-color: var(--accent);
-  }
-
-  .btn-line {
-    background: transparent;
-    color: var(--text-primary);
-    border-color: var(--border-strong);
-  }
-
-  .btn-line:hover {
-    border-color: var(--ink);
-  }
-
-  .btn .arrow {
-    transition: transform 0.25s ease;
-  }
-
-  .btn:hover .arrow {
-    transform: translateX(3px);
-  }
-
-  .text-link {
-    color: var(--text-primary);
-    font-weight: 500;
-    background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 1px;
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    padding-bottom: 2px;
-    transition: background-size 0.3s ease, color 0.2s ease;
-  }
-
-  .text-link:hover {
-    color: var(--accent);
-    background-size: 100% 1px;
-  }
-
-  /* Bullet lists with a short rule as marker */
-  .rule-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-
-  .rule-list > li {
-    position: relative;
-    padding-left: 22px;
-    color: var(--text-secondary);
-  }
-
-  .rule-list > li + li {
-    margin-top: 10px;
-  }
-
-  .rule-list > li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 0.8em;
-    width: 10px;
-    height: 1px;
-    background: var(--accent);
-  }
-
-  /* Scroll reveal (driven by RevealDirective) */
-  .reveal {
-    opacity: 0;
-    transform: translateY(22px);
-    transition: opacity 0.8s cubic-bezier(.2,.7,.2,1), transform 0.8s cubic-bezier(.2,.7,.2,1);
-  }
-
-  .reveal.is-visible {
-    opacity: 1;
-    transform: none;
-  }
-
-  /* Page-load entrance */
-  .enter {
-    opacity: 0;
-    animation: enter 0.9s cubic-bezier(.2,.7,.2,1) forwards;
-  }
-
-  @keyframes enter {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: none; }
-  }
-
-  @keyframes fade {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .reveal,
-    .enter {
-      opacity: 1 !important;
-      transform: none !important;
-      animation: none !important;
-      transition: none !important;
-    }
-  }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 1;
+  overflow-x: clip;
 }
 
-@layer utilities {
-  .text-balance { text-wrap: balance; }
+a { color: inherit; text-decoration: none; }
+a:hover { color: var(--red); }
 
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
-  }
+::selection { background: var(--red); color: #fff; }
 
-  .focus\:not-sr-only:focus {
-    position: static;
-    width: auto;
-    height: auto;
-    padding: inherit;
-    margin: inherit;
-    overflow: visible;
-    clip: auto;
-    white-space: normal;
-  }
+*:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 500; margin: 0; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: var(--gutter); }
+
+.meta {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Dark contrast blocks stay dark in dark mode, lifted from the page */
-html.dark .expertise,
-html.dark .contact-side {
-  --on-ink: #ece9e2;
-  background: #1f1e1c;
-  color: #ece9e2;
+.caption {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--graphite);
 }
 
-/* Card hover shadow is too strong on dark */
-html.dark .card-hover:hover {
-  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+.section { padding-block: clamp(80px, 10vw, 120px) 24px; }
+
+.section-num { margin: 0 0 14px; }
+
+.h2 { font-size: var(--fs-h2); line-height: 1.05; letter-spacing: -.01em; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  background: var(--ink);
+  color: var(--on-ink);
+  border: 0;
+  border-radius: 2px;
+  font: 600 16px/1 var(--sans);
+  cursor: pointer;
+  transition: background-color .2s var(--ease);
+}
+.btn:hover { background: var(--red); color: #fff; }
+.btn[disabled] { opacity: .6; cursor: progress; }
+
+.stamp {
+  display: inline-block;
+  padding: 3px 8px;
+  border: 1.5px solid var(--red);
+  color: var(--red);
+  font: 600 12px/1.4 var(--sans);
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+.stamp:hover { background: var(--red); color: #fff; }
+
+.fig {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  background: var(--paper-2);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Reveal: a small lift, once. Nothing moves when reduced motion is on. */
+.reveal { opacity: 0; transform: translateY(8px); transition: opacity .24s var(--ease), transform .24s var(--ease); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .reveal.is-visible { opacity: 1; transform: none; transition: none; }
+  * { transition: none !important; animation: none !important; }
 }
